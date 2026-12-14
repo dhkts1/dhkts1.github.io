@@ -244,13 +244,21 @@ p code,li code,td code,summary code{font-size:.875em;background:var(--panel);box
 .prov b{display:block;font-size:13px}
 .prov span{color:var(--faint)}
 
-/* Comparison table */
+/* Comparison table. Fixed layout with set column shares, so no one cell's unbroken text can
+   squeeze the prose columns down to a word or two a line. */
 .tablewrap{overflow-x:auto;border-radius:18px;border:1px solid var(--hair);background:var(--card);scrollbar-width:thin}
-table{border-collapse:separate;border-spacing:0;width:100%;min-width:1080px;font-size:.875rem}
-th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--hair)}
-thead th{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);font-weight:650;background:var(--panel);position:sticky;top:0}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:880px;table-layout:fixed;font-size:.875rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:14px 14px;border-bottom:1px solid var(--hair)}
+thead th{font-size:.8125rem;line-height:1.35;color:var(--dim);font-weight:600;background:var(--panel);position:sticky;top:0;vertical-align:bottom}
+thead th:nth-child(1){width:15%}
+thead th:nth-child(2){width:16%}
+thead th:nth-child(3){width:18.5%}
+thead th:nth-child(4){width:18.5%}
+thead th:nth-child(5){width:11.5%}
+thead th:nth-child(6){width:9%}
+thead th:nth-child(7){width:11.5%}
 tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
-tbody th{font-weight:650;white-space:nowrap;position:sticky;left:0;background:var(--card)}
+tbody th{font-weight:650;position:sticky;left:0;background:var(--card)}
 tbody th a{text-decoration:none;border-bottom:1px solid var(--hair2)}
 tbody th a:hover{border-color:var(--ink)}
 td{color:var(--dim)}
@@ -258,9 +266,31 @@ tr.us th,tr.us td{background:color-mix(in srgb,var(--ok) 7%,var(--card));color:v
 tr.us th{box-shadow:inset 3px 0 0 var(--ok)}
 .note{margin-top:16px;color:var(--faint);font-size:.875rem;max-width:760px;text-wrap:pretty}
 .note b{color:var(--dim);font-weight:600}
-td.cost{white-space:nowrap}
-td.cost b{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+td.cost b{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.us td.cost b{color:var(--ok)}
+/* On a phone each tool becomes a card of label and value, read top to bottom, instead of a
+   table scrolled sideways through a 348px window. The labels repeat the column heads. */
+@media (max-width:720px){
+  .tablewrap{overflow:visible;border:0;border-radius:0;background:none}
+  .tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap th,.tablewrap td{display:block}
+  .tablewrap table{min-width:0}
+  .tablewrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tablewrap tbody{display:grid;gap:12px}
+  .tablewrap tr{border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--hair) inset;overflow:hidden}
+  .tablewrap tbody th{position:static;padding:14px 16px 10px;font-size:1rem;border:0;background:none}
+  .tablewrap td{padding:10px 16px 11px;border:0;border-top:1px solid var(--hair);background:none}
+  .tablewrap td::before{display:block;margin-bottom:2px;color:var(--faint);font-size:.8125rem;line-height:1.4}
+  .tablewrap td:nth-of-type(1)::before{content:"How it switches"}
+  .tablewrap td:nth-of-type(2)::before{content:"How it picks an account"}
+  .tablewrap td:nth-of-type(3)::before{content:"Keeps each conversation on one account"}
+  .tablewrap td:nth-of-type(4)::before{content:"Added to a 2 MB request"}
+  .tablewrap td:nth-of-type(5)::before{content:"Runs on"}
+  .tablewrap td:nth-of-type(6)::before{content:"License"}
+  .tablewrap td:nth-of-type(5),.tablewrap td:nth-of-type(6){display:inline-block;width:50%;vertical-align:top}
+  .tablewrap td:nth-of-type(6){border-left:1px solid var(--hair)}
+  .tablewrap tr.us{background:color-mix(in srgb,var(--ok) 7%,var(--card));box-shadow:0 0 0 1px color-mix(in srgb,var(--ok) 45%,var(--hair)) inset}
+  .tablewrap tr.us th,.tablewrap tr.us td{background:none;box-shadow:none}
+}
 .perf{margin-top:clamp(40px,6vw,64px);scroll-margin-top:80px}
 .perf h3{font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);letter-spacing:-.02em}
 .perf-lead{margin-top:10px;color:var(--dim);max-width:760px;font-size:1.0625rem;text-wrap:pretty}
