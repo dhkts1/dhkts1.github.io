@@ -309,17 +309,16 @@ tr.us th{box-shadow:inset 3px 0 0 var(--ok)}
 .note b{color:var(--ink);font-weight:600}
 td.cost b{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
 tr.us td.cost b{color:var(--ok)}
-/* On a phone each tool becomes a card of label and value, and the cards sit in a row that swipes
-   sideways, tcr first, the next card showing at the edge. The labels repeat the column heads. */
+/* On a phone each tool becomes a card of labelled values, stacked: tcr first and in full, then
+   the other six in a tighter two-column card, so the list scans top to bottom. The labels repeat
+   the column heads. */
 @media (max-width:720px){
-  .tablewrap{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:20px;margin-inline:-20px;padding:2px 20px 6px;border:0;border-radius:0;background:none;scrollbar-width:none}
-  .tablewrap::-webkit-scrollbar{display:none}
+  .tablewrap{overflow:visible;border:0;border-radius:0;background:none}
   .tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap th,.tablewrap td{display:block}
   .tablewrap table{min-width:0}
   .tablewrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .tablewrap tbody{display:flex;gap:12px}
-  .tablewrap tbody::after{content:"";flex:0 0 8px}
-  .tablewrap tr{flex:0 0 min(84vw,330px);scroll-snap-align:start;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--hair) inset;overflow:hidden}
+  .tablewrap tbody{display:grid;gap:10px}
+  .tablewrap tr{border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--hair) inset;overflow:hidden}
   .tablewrap tbody th{position:static;padding:14px 16px 10px;font-size:1rem;border:0;background:none}
   .tablewrap td{padding:10px 16px 11px;border:0;border-top:1px solid var(--hair);background:none}
   .tablewrap td::before{display:block;margin-bottom:2px;color:var(--faint);font-size:.8125rem;line-height:1.4}
@@ -333,6 +332,12 @@ tr.us td.cost b{color:var(--ok)}
   .tablewrap td:nth-of-type(6){border-left:1px solid var(--hair)}
   .tablewrap tr.us{background:color-mix(in srgb,var(--ok) 7%,var(--card));box-shadow:0 0 0 1px color-mix(in srgb,var(--ok) 45%,var(--hair)) inset}
   .tablewrap tr.us th,.tablewrap tr.us td{background:none;box-shadow:none}
+  .tablewrap tr:not(.us){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));font-size:.8125rem;line-height:1.45}
+  .tablewrap tr:not(.us) th{grid-column:1/-1;padding:12px 14px 8px}
+  .tablewrap tr:not(.us) td{width:auto;padding:8px 14px 9px}
+  .tablewrap tr:not(.us) td:nth-of-type(even){border-left:1px solid var(--hair)}
+  .tablewrap tr:not(.us) td::before{font-size:.8125rem}
+  .tablewrap td code{white-space:normal;overflow-wrap:anywhere}
 }
 .perf{margin-top:clamp(40px,6vw,64px);scroll-margin-top:80px}
 .perf h3{font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);letter-spacing:-.02em}
