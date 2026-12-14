@@ -339,7 +339,7 @@ tr.us td.cost b{color:var(--ok)}
   .tablewrap tr:not(.us) td{width:auto;padding:8px 14px 9px}
   .tablewrap tr:not(.us) td:nth-of-type(even){border-left:1px solid var(--hair)}
   .tablewrap tr:not(.us) td::before{font-size:.8125rem}
-  .tablewrap td code{white-space:normal;overflow-wrap:anywhere}
+  .tablewrap td code{white-space:normal}
 }
 .perf{margin-top:clamp(40px,6vw,64px);scroll-margin-top:80px}
 .perf h3{font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);letter-spacing:-.02em}
@@ -792,7 +792,7 @@ tbody th,tbody td{transition:background-color .12s ease}
         <tbody>
           <tr class="us"><th scope="row">tcr</th><td>Local proxy in the request path</td><td>Every request, by what is left in the five-hour, weekly and per-model weekly windows</td><td>Yes, always; moves only when that account cannot serve</td><td class="cost"><b>4 ms</b>, 3 ms CPU</td><td>macOS, Linux</td><td>PolyForm Noncommercial</td></tr>
           <tr><th scope="row"><a href="https://github.com/realiti4/claude-swap">claude-swap</a></th><td>Swaps Claude Code's stored login, for the whole machine or one terminal</td><td>By hand, next in turn, or automatically at a five-hour or seven-day threshold</td><td>Per terminal with <code>cswap run</code>; a switch moves the running session, which its README says rebuilds the cache</td><td class="cost">Not in the request path</td><td>macOS, Linux, Windows</td><td>MIT</td></tr>
-          <tr><th scope="row"><a href="https://github.com/KarpelesLab/teamclaude">teamclaude</a></th><td>Local proxy in the request path</td><td>Rotates when the five-hour or weekly window reaches a threshold, and tracks the per-model weekly cap</td><td>Opt-in with <code>distributeSessions</code>, off by default</td><td class="cost"><b>44 ms</b>, 13 ms CPU</td><td>Node.js 20+</td><td>MIT</td></tr>
+          <tr><th scope="row"><a href="https://github.com/KarpelesLab/teamclaude">teamclaude</a></th><td>Local proxy in the request path</td><td>Rotates when the five-hour or weekly window reaches a threshold, and tracks the per-model weekly cap</td><td>Opt-in with <code>distribute<wbr>Sessions</code>, off by default</td><td class="cost"><b>44 ms</b>, 13 ms CPU</td><td>Node.js 20+</td><td>MIT</td></tr>
           <tr><th scope="row"><a href="https://github.com/kaitranntt/ccs">ccs</a></th><td>Launches Claude Code with a chosen profile; account pools go through a local proxy</td><td>Profile chosen at launch; the proxy rotates round-robin by default, or fills one account first with pool routing on</td><td>Opt-in: <a href="https://docs.ccs.kaitran.ca/features/pool">pool routing</a> holds a conversation on one account for up to an hour</td><td class="cost"><b>157 ms</b>, 125 ms CPU, with an account pool</td><td>macOS, Linux, Windows</td><td>MIT</td></tr>
           <tr><th scope="row"><a href="https://github.com/nguyenphutrong/quotio">Quotio</a></th><td>macOS app that manages a local proxy (CLIProxyAPI)</td><td>Round-robin or fill-first</td><td>Not stated in its README</td><td class="cost"><b>170 ms</b>, 118 ms CPU, in its CLIProxyAPI</td><td>macOS app; CLI on macOS and Linux</td><td>MIT</td></tr>
           <tr><th scope="row"><a href="https://github.com/inulute/cux">cux</a></th><td>Swaps the login, restarts Claude Code and resumes the conversation</td><td>On a rate limit by default, with optional five-hour and seven-day thresholds</td><td>No: moving the conversation is how it works</td><td class="cost">Not in the request path</td><td>Linux, macOS, Windows</td><td>GPL-3.0</td></tr>
