@@ -121,12 +121,14 @@ html.motion .hero::before{display:none}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 /* On a phone the two buttons share one row, split to fill it, instead of stacking at two widths */
 @media (max-width:480px){.cta-row{gap:10px}.cta-row .btn{flex:1 1 auto;padding-inline:14px}}
-.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;list-style:none;color:var(--faint);font-size:.875rem}
-.facts li{display:flex;align-items:center;gap:7px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;margin:20px 0 0;padding:0;list-style:none;color:var(--faint);font-size:.84375rem}
+.facts li{display:flex;align-items:center;gap:6px;text-wrap:pretty}
+/* The measured figure leads the list on a line of its own; the three plain facts share the next */
+.facts li:first-child{flex-basis:100%;color:var(--dim)}
 .facts svg{width:15px;height:15px;color:var(--ok)}
 
 /* Install command */
-.cmd{margin-top:28px;max-width:600px}
+.cmd{margin-top:24px;max-width:600px}
 .cmd-label{font-size:.875rem;color:var(--faint);margin-bottom:8px}
 .cmd-box{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:12px;box-shadow:0 0 0 1px var(--hair) inset;padding:6px 6px 6px 14px}
 /* The whole command shows, wrapped: no line of it hides past the edge. Continuation lines hang
@@ -379,7 +381,7 @@ tr.us td.cost b{color:var(--ok)}
 .end .lead{margin-top:14px;max-width:34em}
 .end .cmd{width:100%;max-width:900px;text-align:left}
 .end .cta-row{justify-content:center}
-.end .dl-meta{text-wrap:balance}
+.dl-meta{text-wrap:balance}
 .dl-meta{margin-top:10px;color:var(--faint);font-size:.875rem;line-height:1.5;font-variant-numeric:tabular-nums}
 
 footer{border-top:1px solid var(--hair);padding:36px 0 48px;color:var(--dim);font-size:.9375rem}
