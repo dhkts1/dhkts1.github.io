@@ -508,7 +508,7 @@ tbody th,tbody td{transition:background-color .12s ease}
   <div class="wrap">
     <div>
       <h1 id="hero-title">Run Claude Code and Codex across multiple accounts</h1>
-      <p class="lead">tcr is a local proxy for Claude Code and Codex. It sends each request to the account with quota left, and keeps every conversation on the account that already holds its prompt cache. TcrBar, a menu-bar app for macOS, shows every account.</p>
+      <p class="lead">Switching accounts usually costs the prompt cache: the conversation arrives cold and pays for its whole prefix again. tcr is a local proxy that picks an account for every request and keeps each conversation on the account that already holds its cache. TcrBar, a menu-bar app for macOS, shows every account.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/dhkts1/tcr/releases/latest/download/TcrBar.dmg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -528,6 +528,7 @@ tbody th,tbody td{transition:background-color .12s ease}
         </div>
       </div>
       <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>97.6% of prompt tokens read from cache over 30 days of real traffic</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Free for noncommercial use</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No telemetry</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Subscriptions, not API keys</li>
@@ -684,7 +685,7 @@ tbody th,tbody td{transition:background-color .12s ease}
 <section id="why" aria-labelledby="why-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="why-title">Built for when Claude Code hits its usage limit</h2>
+      <h2 id="why-title">Spends the quota that resets soonest, so less of it expires unused</h2>
     </div>
     <div class="grid">
       <article class="tile">
