@@ -199,6 +199,10 @@ p code,li code,td code,summary code{font-size:.875em;background:var(--panel);box
 .term-bar span{margin-left:8px}
 .term-body{margin:0;padding:14px 16px 16px;overflow-x:auto;color:#d7d6d1;font:12px/1.22 ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;scrollbar-width:thin}
 .term-cap{margin-top:12px;color:var(--faint);font-size:.875rem;max-width:760px;text-wrap:pretty}
+/* Wide screens set the caption beside the frame, in the width the frame leaves empty */
+.term-row{margin-top:28px}
+.term-row .term{margin:0}
+@media (min-width:1100px){.term-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:end}.term-row .term-cap{margin:0;padding-bottom:6px;font-size:.9375rem;line-height:1.6}}
 
 /* Cache band */
 .band{background:var(--panel);box-shadow:0 1px 0 var(--hair) inset,0 -1px 0 var(--hair) inset}
@@ -582,6 +586,7 @@ tbody th,tbody td{transition:background-color .12s ease}
 <span class="p">$ </span>tcr run --codex    <span class="c"># codex</span></pre>
       </li>
     </ol>
+    <div class="term-row">
     <figure class="term" role="img" aria-label="The tcr terminal dashboard from tcr demo: six Claude and three Codex accounts with their five-hour and weekly windows and status, a session tree, and the recent request log.">
       <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>tcr demo</span></div>
       <pre class="term-body" aria-hidden="true"><span style="color:#66d081;font-weight:700">CLAUDE 3/6 eligible</span><span style="opacity:.6"> │ </span><span style="color:#66d081;font-weight:700">CODEX 2/3 eligible</span>
@@ -617,6 +622,7 @@ tbody th,tbody td{transition:background-color .12s ease}
 └────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘</pre>
     </figure>
     <p class="term-cap">What step 2 opens: the terminal dashboard, with every account's windows and why it is out, the session tree and the request log. It runs on macOS and Linux. This frame is <code>tcr demo</code>, which draws the real dashboard against fake accounts and contacts nothing.</p>
+    </div>
   </div>
 </section>
 
