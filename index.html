@@ -214,10 +214,22 @@ p code,li code,td code,summary code{font-size:max(.875em,.8125rem);background:va
 .term-bar span{margin-left:8px}
 .term-body{margin:0;padding:14px 16px 16px;overflow-x:auto;color:#d7d6d1;font:12px/1.22 ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;scrollbar-width:thin}
 .term-cap{margin-top:12px;color:var(--dim);font-size:.9375rem;line-height:1.6;max-width:760px;text-wrap:pretty}
-/* Wide screens set the caption beside the frame, in the width the frame leaves empty */
-.term-row{margin-top:28px}
+/* The frame's type scales with the column, so the dashboard fills the content width on a wide
+   screen (12px at 820px, up to 15px at 1120px) and the caption sits under it, inside the column. */
+.term-row{margin-top:28px;container-type:inline-size}
 .term-row .term{margin:0}
-@media (min-width:1100px){.term-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:end}.term-row .term-cap{margin:0;padding-bottom:6px;font-size:.9375rem;line-height:1.6}}
+@media (min-width:821px){.term-body{font-size:clamp(12px,(100cqi - 36px) / 71,15px)}}
+/* A phone shows the left columns at a readable 11px. The frame scrolls sideways, and until it
+   has been scrolled to its end the right edge fades and the bar says so. */
+.term-hint{display:none;margin-left:auto!important;color:#8a8f96;font-weight:500}
+@media (max-width:640px){
+  .term{position:relative}
+  .term-body{font-size:11px}
+  .term-hint{display:inline}
+  .term::after{content:"";position:absolute;top:34px;right:0;bottom:0;width:44px;background:linear-gradient(90deg,transparent,#0d1014);pointer-events:none;transition:opacity .2s ease}
+  .term.at-end::after{opacity:0}
+  .term.at-end .term-hint{visibility:hidden}
+}
 
 /* Cache band */
 .band{background:var(--panel);box-shadow:0 1px 0 var(--hair) inset,0 -1px 0 var(--hair) inset}
@@ -612,7 +624,7 @@ tbody th,tbody td{transition:background-color .12s ease}
     </ol>
     <div class="term-row">
     <figure class="term" role="img" aria-label="The tcr terminal dashboard from tcr demo: six Claude and three Codex accounts with their five-hour and weekly windows and status, a session tree, and the recent request log.">
-      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>tcr demo</span></div>
+      <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>tcr demo</span><span class="term-hint">scroll →</span></div>
       <pre class="term-body" aria-hidden="true"><span style="color:#66d081;font-weight:700">CLAUDE 3/6 eligible</span><span style="opacity:.6"> │ </span><span style="color:#66d081;font-weight:700">CODEX 2/3 eligible</span>
 ┌ tcr · accounts · claude (6) ───────────────────────────────────────────────────────────────────────────────────────┐
 │<span style="font-weight:700">Account            Pri Status    Gate            5h   7d        Fable Reqs   In       Out      Last                 </span>│
@@ -952,6 +964,18 @@ tbody th,tbody td{transition:background-color .12s ease}
       });
     });
   });
+})();
+// The terminal frame drops its scroll cue once it has been scrolled to its last column.
+(function () {
+  var term = document.querySelector('.term');
+  var body = term && term.querySelector('.term-body');
+  if (!body) return;
+  function check() {
+    term.classList.toggle('at-end', body.scrollLeft + body.clientWidth >= body.scrollWidth - 2);
+  }
+  body.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  check();
 })();
 </script>
 </body>
