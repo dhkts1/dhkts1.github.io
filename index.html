@@ -103,6 +103,8 @@ html.motion .hero::before{display:none}
 .hero h1{font-size:clamp(2.5rem,1.4rem + 4.2vw,4.25rem);line-height:1.02;letter-spacing:-.04em;font-weight:750}
 .hero .lead{margin-top:22px;max-width:36em}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+/* On a phone the two buttons share one row, split to fill it, instead of stacking at two widths */
+@media (max-width:480px){.cta-row{gap:10px}.cta-row .btn{flex:1 1 auto;padding-inline:14px}}
 .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;list-style:none;color:var(--faint);font-size:.875rem}
 .facts li{display:flex;align-items:center;gap:7px}
 .facts svg{width:15px;height:15px;color:var(--ok)}
@@ -134,6 +136,9 @@ html.motion .hero::before{display:none}
 /* Panel replica, at TcrBar's own point sizes (1 pt = 1 css px) */
 .panel{--w:372px;width:var(--w);max-width:100%;margin-top:6px;margin-right:clamp(0px,4vw,36px);background:var(--panel);color:var(--ink);border-radius:14px;box-shadow:var(--panel-shadow);padding:12px 0 6px;font-size:13px;line-height:1.25;font-variant-numeric:tabular-nums;transform-origin:85% -12px;text-align:left;user-select:none;-webkit-user-select:none}
 @media (max-width:420px){.panel{zoom:.9}}
+/* A phone: the panel centres in the scene instead of hanging off its right edge and
+   clipping at the left, as it does when it is wider than the room the scene leaves it */
+@media (max-width:520px){.scene{align-items:center}.panel{margin-right:0}}
 @media (max-width:370px){.panel{zoom:.84}}
 .p-head{display:flex;align-items:center;gap:8px;padding:0 10px 0 14px}
 .p-head b{font-size:16.5px;letter-spacing:-.02em;margin-right:auto}
