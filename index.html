@@ -65,7 +65,6 @@ h2{font-size:clamp(1.75rem,1.2rem + 2vw,2.5rem);line-height:1.1;letter-spacing:-
 h3{font-size:1.0625rem;line-height:1.3;letter-spacing:-.01em;font-weight:650}
 .lead{font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);line-height:1.5;color:var(--dim);text-wrap:pretty}
 .muted{color:var(--faint)}
-.kicker{font-size:.8125rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);margin-bottom:12px}
 section{padding-block:clamp(64px,9vw,120px)}
 .sec-head{max-width:680px;margin-bottom:clamp(32px,4vw,48px)}
 .sec-head .lead{margin-top:14px}
@@ -527,7 +526,6 @@ tbody th,tbody td{transition:background-color .12s ease}
 <section id="how" aria-labelledby="how-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">How it works</p>
       <h2 id="how-title">Log in each account once, then start Claude Code through tcr</h2>
       <p class="lead">Every request goes through the proxy on your own machine, which picks an account from the pool. Claude Code keeps one setup and never needs to know there is more than one account.</p>
     </div>
@@ -594,7 +592,6 @@ tbody th,tbody td{transition:background-color .12s ease}
 <section id="cache" class="band" aria-labelledby="cache-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">Prompt cache</p>
       <h2 id="cache-title">Switch accounts without losing the prompt cache</h2>
       <p class="lead">Anthropic keeps the prompt cache per account. A conversation that moves to another account arrives cold and writes its whole cached prefix again. So tcr keeps each conversation on one account, and moves it only when that account cannot serve the request.</p>
     </div>
@@ -627,7 +624,6 @@ tbody th,tbody td{transition:background-color .12s ease}
 <section id="why" aria-labelledby="why-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">Why tcr</p>
       <h2 id="why-title">Built for when Claude Code hits its usage limit</h2>
     </div>
     <div class="grid">
@@ -697,7 +693,6 @@ tbody th,tbody td{transition:background-color .12s ease}
 <section id="compare" class="band" aria-labelledby="compare-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">Compare</p>
       <h2 id="compare-title">Compared with claude-swap, ccs, teamclaude and others</h2>
       <p class="lead">Several tools let Claude Code use more than one account. A proxy in the request path chooses an account for every request, while a switcher changes which login Claude Code itself holds.</p>
     </div>
@@ -762,7 +757,6 @@ tbody th,tbody td{transition:background-color .12s ease}
 <section id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="sec-head">
-      <p class="kicker">FAQ</p>
       <h2 id="faq-title">Questions people ask first</h2>
     </div>
     <div class="faq">
