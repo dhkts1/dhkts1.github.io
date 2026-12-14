@@ -356,6 +356,8 @@ tr.us td.cost b{color:var(--ok)}
 .chart{margin:0;padding:20px 22px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--hair) inset;display:grid;gap:10px}
 .chart figcaption{font-weight:650;font-size:.9375rem;margin-bottom:4px}
 .chart figcaption span{color:var(--faint);font-weight:500;margin-left:6px}
+/* On a phone a qualifier ("median", "median peak") takes its own line under the title, in every card alike */
+@media (max-width:520px){.chart figcaption span:not(.cap-t){display:block;margin:2px 0 0}}
 .crow{display:grid;grid-template-columns:96px minmax(0,1fr) 72px;align-items:center;gap:12px;font-size:.875rem}
 .crow .cn{color:var(--dim)}
 .crow .ct{height:10px;border-radius:5px;background:var(--track);overflow:hidden}

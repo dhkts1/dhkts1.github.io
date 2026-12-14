@@ -871,6 +871,8 @@
 
       // Fewer ticks on a narrow track, so the labels never touch.
       var ticks = x.ticks(x1 - x0 < 240 ? 2 : 4);
+      // A phone-width track has room for two labels only: the start and the last tick.
+      if (x1 - x0 < 170 && ticks.length > 2) ticks = [ticks[0], ticks[ticks.length - 1]];
       svg.append('g').selectAll('line').data(ticks).join('line')
         .attr('class', 'grid').attr('x1', x).attr('x2', x).attr('y1', TOP).attr('y2', TOP + data.length * ROW);
       svg.append('g').selectAll('text').data(ticks).join('text')
