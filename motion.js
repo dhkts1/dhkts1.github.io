@@ -496,12 +496,11 @@
     reveal($$('.faq details'), 12);
     reveal($$('.end .wrap > *'), 18);
 
-    /* --- Steps: the badge lands, then the commands type themselves --------------------------- */
+    /* --- Steps: the commands type themselves ------------------------------------------------- */
     $$('.step').forEach(function (step) {
       var lines = $$('.code .ln', step);
       whenSeen(step, function () {
         var tl = gsap.timeline({ delay: 0.15 });
-        tl.from($('.num', step), { scale: 0.5, opacity: 0, duration: 0.5, ease: 'back.out(2.2)' });
         lines.forEach(function (ln) {
           var n = Math.max(4, ln.textContent.length);
           tl.to(ln, { clipPath: 'inset(0 0% 0 0)', duration: n * 0.026, ease: 'steps(' + n + ')', clearProps: 'clipPath' }, '>-0.05');

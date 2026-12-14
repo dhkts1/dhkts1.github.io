@@ -186,11 +186,9 @@ html.motion .hero::before{display:none}
 .panel{animation:open .5s var(--ease) both .1s}
 
 /* Steps */
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s;margin:0;padding:0;list-style:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
 @media (max-width:860px){.steps{grid-template-columns:1fr}}
 .step{background:var(--card);border-radius:18px;box-shadow:0 0 0 1px var(--hair) inset;padding:22px;display:flex;flex-direction:column;gap:10px}
-.step .num{counter-increment:s;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--raised);color:var(--ok);font-weight:700;font-size:.875rem}
-.step .num::before{content:counter(s)}
 .step p{color:var(--dim);font-size:.9688rem;text-wrap:pretty}
 .code{margin:6px 0 0;background:var(--panel);border-radius:10px;box-shadow:0 0 0 1px var(--hair) inset;padding:12px 14px;font-size:.8125rem;line-height:1.7;overflow-x:auto}
 .code .c{color:var(--faint)}
@@ -573,20 +571,17 @@ tbody th,tbody td{transition:background-color .12s ease}
     </div>
     <ol class="steps">
       <li class="step">
-        <span class="num" aria-hidden="true"></span>
         <h3>Add your accounts</h3>
         <p>Sign in through the browser, once per account. Already logged in to Claude Code? The first run imports that login, and Claude Code asks you to sign in once more.</p>
         <pre class="code"><span class="p">$ </span>tcr login
 <span class="p">$ </span>tcr login --codex  <span class="c"># for codex</span></pre>
       </li>
       <li class="step">
-        <span class="num" aria-hidden="true"></span>
         <h3>Start the proxy</h3>
         <p>It opens a live terminal dashboard. On a Mac, TcrBar can run it for you from the menu bar instead.</p>
         <pre class="code"><span class="p">$ </span>tcr</pre>
       </li>
       <li class="step">
-        <span class="num" aria-hidden="true"></span>
         <h3>Run Claude Code through it</h3>
         <p><code>tcr run</code> starts Claude Code pointed at the proxy. <code>tcr setup shell</code> makes a plain <code>claude</code> do the same.</p>
         <pre class="code"><span class="p">$ </span>tcr run
