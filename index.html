@@ -342,11 +342,18 @@ tr.us td.cost b{color:var(--ok)}
 .faq .a a{color:var(--link)}
 
 /* Closing call to action */
-.end{text-align:center}
+/* The page ends on this block, so it gets the room and the light the hero has: a larger title,
+   more air, the same green glow from above. "Read the docs" is a quiet link beside the one button. */
+.end{text-align:center;padding-block:clamp(72px,10vw,128px);background:radial-gradient(60% 75% at 50% 0%,var(--glow),transparent 72%),var(--panel)}
+.end h2{font-size:clamp(2.25rem,1.4rem + 3.2vw,3.5rem);line-height:1.04;letter-spacing:-.035em}
+.end .btn-ghost{background:transparent;box-shadow:none;color:var(--dim);text-decoration:underline;text-decoration-color:var(--hair2);text-underline-offset:5px}
+.end .btn-ghost:hover{background:transparent;color:var(--ink);text-decoration-color:currentColor}
+@media (max-width:480px){.end .cta-row .btn-primary{flex-basis:100%}.end .cta-row .btn-ghost{flex:0 0 auto}}
 .end .wrap{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 .end .lead{margin-top:14px;max-width:34em}
 .end .cmd{width:100%;max-width:900px;text-align:left}
 .end .cta-row{justify-content:center}
+.end .dl-meta{text-wrap:balance}
 .dl-meta{margin-top:10px;color:var(--faint);font-size:.875rem;line-height:1.5;font-variant-numeric:tabular-nums}
 
 footer{border-top:1px solid var(--hair);padding:36px 0 48px;color:var(--dim);font-size:.9375rem}
