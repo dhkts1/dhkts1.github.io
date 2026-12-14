@@ -231,14 +231,15 @@ p code,li code,td code,summary code{font-size:max(.875em,.8125rem);background:va
 .term-row{margin-top:28px;container-type:inline-size}
 .term-row .term{margin:0}
 @media (min-width:821px){.term-body{font-size:clamp(12px,(100cqi - 36px) / 71,16px)}}
-/* A phone shows the left columns at a readable 11px. The frame scrolls sideways, and until it
-   has been scrolled to its end the right edge fades and the bar says so. */
-.term-hint{display:none;margin-left:auto!important;color:#8a8f96;font-weight:500}
+/* A phone crops the frame on a column boundary: its type is sized so exactly the first 34 columns
+   (account, priority, status; the session counts; the request paths) fill the width, and Gate starts
+   under the fade. The frame scrolls sideways, and until it has been scrolled to its end the bar says so. */
+.term-hint{display:none;margin-left:auto!important;padding:2px 8px;border-radius:6px;background:rgb(102 208 129 / .14);color:#66d081;font-weight:600}
 @media (max-width:640px){
   .term{position:relative}
-  .term-body{font-size:11px}
+  .term-body{font-size:calc((100cqi - 36px) / 20.47)}
   .term-hint{display:inline}
-  .term::after{content:"";position:absolute;top:34px;right:0;bottom:0;width:44px;background:linear-gradient(90deg,transparent,#0d1014);pointer-events:none;transition:opacity .2s ease}
+  .term::after{content:"";position:absolute;top:34px;right:0;bottom:0;width:20px;background:linear-gradient(90deg,transparent,#0d1014);pointer-events:none;transition:opacity .2s ease}
   .term.at-end::after{opacity:0}
   .term.at-end .term-hint{visibility:hidden}
 }
