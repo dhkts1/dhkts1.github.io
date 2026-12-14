@@ -232,6 +232,8 @@ p code,li code,td code,summary code{font-size:.875em;background:var(--panel);box
 @media (max-width:640px){.grid{grid-template-columns:1fr}}
 .tile{background:var(--card);border-radius:20px;box-shadow:0 0 0 1px var(--hair) inset;padding:8px 8px 22px;display:flex;flex-direction:column}
 .viz{height:148px;border-radius:13px;background:var(--panel);box-shadow:0 0 0 1px color-mix(in srgb,var(--hair) 60%,transparent) inset;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:14px 16px;font-size:12.5px;font-variant-numeric:tabular-nums;overflow:hidden}
+/* One tile a row: no neighbour to line up with, so the picture takes only the height it needs */
+@media (max-width:640px){.viz{height:auto;min-height:104px;padding-block:16px}}
 .tile h3{margin:20px 14px 0}
 .tile p{margin:8px 14px 0;color:var(--dim);font-size:.9375rem;text-wrap:pretty}
 .vr{display:flex;align-items:center;gap:8px;height:26px;padding:0 10px;border-radius:8px;background:var(--raised)}
@@ -339,8 +341,8 @@ tr.us td.cost b{color:var(--ok)}
 
 footer{border-top:1px solid var(--hair);padding:36px 0 48px;color:var(--faint);font-size:.875rem}
 footer .wrap{display:grid;gap:18px}
-.flinks{display:flex;flex-wrap:wrap;gap:6px 22px}
-.flinks a{text-decoration:none;color:var(--dim)}
+.flinks{display:flex;flex-wrap:wrap;gap:0 22px;margin-block:-11px}
+.flinks a{text-decoration:none;color:var(--dim);padding-block:11px}
 .flinks a:hover{color:var(--ink)}
 .legal{max-width:760px;text-wrap:pretty}
 
