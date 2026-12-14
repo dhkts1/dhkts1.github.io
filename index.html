@@ -137,7 +137,7 @@ html.motion .hero::before{display:none}
 /* The whole command shows, wrapped: no line of it hides past the edge. Continuation lines hang
    under the command, clear of the prompt; the copy button copies the code element, not the layout. */
 .cmd-box pre{margin:0;flex:1;min-width:0;font-size:.8125rem;line-height:1.6;padding:8px 0 8px 2ch;text-indent:-2ch;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
-.cmd-box .nw{white-space:nowrap}
+.nw{white-space:nowrap}
 .cmd-box pre .p{color:var(--faint);user-select:none;-webkit-user-select:none}
 .copy{position:relative;flex:none;width:40px;height:40px;border:0;border-radius:9px;background:transparent;color:var(--dim);cursor:pointer;transition:background-color .15s ease,color .15s ease,transform .1s ease-out}
 .copy:hover{background:var(--raised);color:var(--ink)}
@@ -389,8 +389,9 @@ tr.us td.cost b{color:var(--ok)}
 
 footer{border-top:1px solid var(--hair);padding:36px 0 48px;color:var(--dim);font-size:.9375rem}
 footer .wrap{display:grid;gap:18px}
-.flinks{display:flex;flex-wrap:wrap;gap:0 22px;margin-block:-11px}
-.flinks a{text-decoration:none;color:var(--dim);padding-block:11px}
+/* Inline, so the lines balance and no link is left alone on the last one */
+.flinks{text-wrap:balance;margin-block:-11px}
+.flinks a{display:inline-block;margin-right:18px;text-decoration:none;color:var(--dim);padding-block:11px}
 .flinks a:hover{color:var(--ink)}
 .legal{max-width:var(--prose);text-wrap:pretty;color:var(--faint)}
 
@@ -538,7 +539,7 @@ tbody th,tbody td{transition:background-color .12s ease}
   <div class="wrap">
     <div>
       <h1 id="hero-title">Run Claude Code and Codex across multiple accounts</h1>
-      <p class="lead">Switching accounts usually costs the prompt cache: the conversation arrives cold and pays for its whole prefix again. tcr is a local proxy that picks an account for every request and keeps each conversation on the account that already holds its cache. TcrBar, a menu-bar app for macOS, shows every account.</p>
+      <p class="lead">Switching accounts usually costs the prompt cache: the conversation arrives cold and pays for its whole prefix again. tcr is a local proxy that picks an account for every request and keeps each conversation on the account that already holds its cache. TcrBar, a <span class="nw">menu-bar</span> app for macOS, shows every account.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://github.com/dhkts1/tcr/releases/latest/download/TcrBar.dmg">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
@@ -690,24 +691,24 @@ tbody th,tbody td{transition:background-color .12s ease}
       <div class="stat">
         <p class="big">97.6<small>%</small></p>
         <p>of prompt tokens were read from cache over 30 days of the author's own traffic.</p>
-        <span class="src">30 days ending 2026-10-13</span>
+        <span class="src">30 days ending <span class="nw">2026-10-13</span></span>
       </div>
       <div class="stat">
         <p class="big">12.5<small>×</small></p>
         <p>the warm price, at least: what the first request after a move pays for its cached prefix. On Opus 5.5 it is 25 times.</p>
-        <span class="src">At API list price: a cache write is 1.25× input (2× for the one-hour cache), a read 0.1× or less</span>
+        <span class="src">At API list price: a cache write is 1.25× input (2× for the <span class="nw">one-hour</span> cache), a read 0.1× or less</span>
       </div>
       <div class="stat">
         <p class="big">1<small> hour</small></p>
-        <p>how long the cache stays warm, instead of five minutes. On a subscription the hour costs the five-hour window what five minutes does.</p>
-        <span class="src">Quota cost measured 2026-10-06. Turn it off with <code>cacheTtlRewrite</code></span>
+        <p>how long the cache stays warm, instead of five minutes. On a subscription the hour costs the <span class="nw">five-hour</span> window what five minutes does.</p>
+        <span class="src">Quota cost measured <span class="nw">2026-10-06</span>. Turn it off with <code>cacheTtlRewrite</code></span>
       </div>
     </div>
     <div class="math" role="img" aria-label="Price of the same cached prefix at API list price, as a multiple of the input price: read warm 0.1; written again after a move 1.25, or 2 with the one-hour cache.">
       <p class="math-head">The same cached prefix, at API list price</p>
       <div class="math-row"><span class="lbl">Stays warm</span><span class="track"><span style="--w:5%;--c:var(--ok)"></span></span><span class="val">0.1×</span></div>
       <div class="math-row"><span class="lbl">Moved, cold</span><span class="track"><span style="--w:62.5%;--c:var(--spent)"></span></span><span class="val">1.25×</span></div>
-      <div class="math-row"><span class="lbl">Moved, 1-hour cache</span><span class="track"><span style="--w:100%;--c:var(--spent)"></span></span><span class="val">2×</span></div>
+      <div class="math-row"><span class="lbl">Moved, <span class="nw">1-hour</span> cache</span><span class="track"><span style="--w:100%;--c:var(--spent)"></span></span><span class="val">2×</span></div>
     </div>
   </div>
 </section>
@@ -725,11 +726,11 @@ tbody th,tbody td{transition:background-color .12s ease}
           <div class="vr"><i class="dot"></i><b>bob</b><span class="r">resets in 4d</span></div>
         </div>
         <h3>Chooses by quota, not by turn</h3>
-        <p>It reads the five-hour, weekly and per-model weekly window on every account, and spends first the quota that resets soonest, so less of it expires unused.</p>
+        <p>It reads the <span class="nw">five-hour</span>, weekly and <span class="nw">per-model</span> weekly window on every account, and spends first the quota that resets soonest, so less of it expires unused.</p>
       </article>
       <article class="tile">
         <div class="viz" aria-hidden="true">
-          <div class="vr"><b>web-app</b><span class="arr">→</span><span>alice</span><span class="r">cache warm</span></div>
+          <div class="vr"><b><span class="nw">web-app</span></b><span class="arr">→</span><span>alice</span><span class="r">cache warm</span></div>
           <div class="vr"><b>api</b><span class="arr">→</span><span>bob</span><span class="r">cache warm</span></div>
           <div class="vr"><b>docs</b><span class="arr">→</span><span>alice</span><span class="r">cache warm</span></div>
         </div>
@@ -784,7 +785,7 @@ tbody th,tbody td{transition:background-color .12s ease}
 <section id="compare" class="band" aria-labelledby="compare-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="compare-title">Compared with claude-swap, ccs, teamclaude and others</h2>
+      <h2 id="compare-title">Compared with <span class="nw">claude-swap</span>, ccs, teamclaude and others</h2>
       <p class="lead">Several tools let Claude Code use more than one account. A proxy in the request path chooses an account for every request, while a switcher changes which login Claude Code itself holds.</p>
     </div>
     <div class="tablewrap" tabindex="0" role="region" aria-label="Comparison table, scrolls sideways">
@@ -793,17 +794,17 @@ tbody th,tbody td{transition:background-color .12s ease}
           <tr><th scope="col">Tool</th><th scope="col">How it switches</th><th scope="col">How it picks an account</th><th scope="col">Keeps each conversation on one account</th><th scope="col">Added to a 2 MB request</th><th scope="col">Runs on</th><th scope="col">License</th></tr>
         </thead>
         <tbody>
-          <tr class="us"><th scope="row">tcr</th><td>Local proxy in the request path</td><td>Every request, by what is left in the five-hour, weekly and per-model weekly windows</td><td>Yes, always; moves only when that account cannot serve</td><td class="cost"><b>4 ms</b>, 3 ms CPU</td><td>macOS, Linux</td><td>PolyForm Noncommercial</td></tr>
-          <tr><th scope="row"><a href="https://github.com/realiti4/claude-swap">claude-swap</a></th><td>Swaps Claude Code's stored login, for the whole machine or one terminal</td><td>By hand, next in turn, or automatically at a five-hour or seven-day threshold</td><td>Per terminal with <code>cswap run</code>; a switch moves the running session, which its README says rebuilds the cache</td><td class="cost">Not in the request path</td><td>macOS, Linux, Windows</td><td>MIT</td></tr>
-          <tr><th scope="row"><a href="https://github.com/KarpelesLab/teamclaude">teamclaude</a></th><td>Local proxy in the request path</td><td>Rotates when the five-hour or weekly window reaches a threshold, and tracks the per-model weekly cap</td><td>Opt-in with <code>distribute<wbr>Sessions</code>, off by default</td><td class="cost"><b>44 ms</b>, 13 ms CPU</td><td>Node.js 20+</td><td>MIT</td></tr>
-          <tr><th scope="row"><a href="https://github.com/kaitranntt/ccs">ccs</a></th><td>Launches Claude Code with a chosen profile; account pools go through a local proxy</td><td>Profile chosen at launch; the proxy rotates round-robin by default, or fills one account first with pool routing on</td><td>Opt-in: <a href="https://docs.ccs.kaitran.ca/features/pool">pool routing</a> holds a conversation on one account for up to an hour</td><td class="cost"><b>157 ms</b>, 125 ms CPU, with an account pool</td><td>macOS, Linux, Windows</td><td>MIT</td></tr>
-          <tr><th scope="row"><a href="https://github.com/nguyenphutrong/quotio">Quotio</a></th><td>macOS app that manages a local proxy (CLIProxyAPI)</td><td>Round-robin or fill-first</td><td>Not stated in its README</td><td class="cost"><b>170 ms</b>, 118 ms CPU, in its CLIProxyAPI</td><td>macOS app; CLI on macOS and Linux</td><td>MIT</td></tr>
-          <tr><th scope="row"><a href="https://github.com/inulute/cux">cux</a></th><td>Swaps the login, restarts Claude Code and resumes the conversation</td><td>On a rate limit by default, with optional five-hour and seven-day thresholds</td><td>No: moving the conversation is how it works</td><td class="cost">Not in the request path</td><td>Linux, macOS, Windows</td><td>GPL-3.0</td></tr>
-          <tr><th scope="row"><a href="https://github.com/ming86/cc-account-switcher">cc-account-switcher</a></th><td>Swaps the stored login while Claude Code is closed</td><td>By hand</td><td>Not stated in its README</td><td class="cost">Not in the request path</td><td>macOS, Linux, WSL</td><td>MIT</td></tr>
+          <tr class="us"><th scope="row">tcr</th><td>Local proxy in the request path</td><td>Every request, by what is left in the <span class="nw">five-hour</span>, weekly and <span class="nw">per-model</span> weekly windows</td><td>Yes, always; moves only when that account cannot serve</td><td class="cost"><b>4 ms</b>, 3 ms CPU</td><td>macOS, Linux</td><td>PolyForm Noncommercial</td></tr>
+          <tr><th scope="row"><a href="https://github.com/realiti4/claude-swap"><span class="nw">claude-swap</span></a></th><td>Swaps Claude Code's stored login, for the whole machine or one terminal</td><td>By hand, next in turn, or automatically at a <span class="nw">five-hour</span> or <span class="nw">seven-day</span> threshold</td><td>Per terminal with <code>cswap run</code>; a switch moves the running session, which its README says rebuilds the cache</td><td class="cost">Not in the request path</td><td>macOS, Linux, Windows</td><td>MIT</td></tr>
+          <tr><th scope="row"><a href="https://github.com/KarpelesLab/teamclaude">teamclaude</a></th><td>Local proxy in the request path</td><td>Rotates when the <span class="nw">five-hour</span> or weekly window reaches a threshold, and tracks the <span class="nw">per-model</span> weekly cap</td><td><span class="nw">Opt-in</span> with <code>distribute<wbr>Sessions</code>, off by default</td><td class="cost"><b>44 ms</b>, 13 ms CPU</td><td>Node.js 20+</td><td>MIT</td></tr>
+          <tr><th scope="row"><a href="https://github.com/kaitranntt/ccs">ccs</a></th><td>Launches Claude Code with a chosen profile; account pools go through a local proxy</td><td>Profile chosen at launch; the proxy rotates <span class="nw">round-robin</span> by default, or fills one account first with pool routing on</td><td><span class="nw">Opt-in</span>: <a href="https://docs.ccs.kaitran.ca/features/pool">pool routing</a> holds a conversation on one account for up to an hour</td><td class="cost"><b>157 ms</b>, 125 ms CPU, with an account pool</td><td>macOS, Linux, Windows</td><td>MIT</td></tr>
+          <tr><th scope="row"><a href="https://github.com/nguyenphutrong/quotio">Quotio</a></th><td>macOS app that manages a local proxy (CLIProxyAPI)</td><td><span class="nw">Round-robin</span> or <span class="nw">fill-first</span></td><td>Not stated in its README</td><td class="cost"><b>170 ms</b>, 118 ms CPU, in its CLIProxyAPI</td><td>macOS app; CLI on macOS and Linux</td><td>MIT</td></tr>
+          <tr><th scope="row"><a href="https://github.com/inulute/cux">cux</a></th><td>Swaps the login, restarts Claude Code and resumes the conversation</td><td>On a rate limit by default, with optional <span class="nw">five-hour</span> and <span class="nw">seven-day</span> thresholds</td><td>No: moving the conversation is how it works</td><td class="cost">Not in the request path</td><td>Linux, macOS, Windows</td><td><span class="nw">GPL-3.0</span></td></tr>
+          <tr><th scope="row"><a href="https://github.com/ming86/cc-account-switcher"><span class="nw">cc-account-switcher</span></a></th><td>Swaps the stored login while Claude Code is closed</td><td>By hand</td><td>Not stated in its README</td><td class="cost">Not in the request path</td><td>macOS, Linux, WSL</td><td>MIT</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note">Each row comes from that project's own README and docs, read on 2026-10-13. "Not stated" means its README does not say, not that the tool cannot. The "added" column is measured; how is below.</p>
+    <p class="note">Each row comes from that project's own README and docs, read on <span class="nw">2026-10-13</span>. "Not stated" means its README does not say, not that the tool cannot. The "added" column is measured; how is below.</p>
 
     <div class="perf" id="performance">
       <h3>Measured: what each proxy costs</h3>
@@ -838,10 +839,10 @@ tbody th,tbody td{transition:background-color .12s ease}
           <div class="crow"><span class="cn">ccs</span><span class="ct"><span style="--w:100%"></span></span><span class="cv">115 MB</span></div>
         </figure>
       </div>
-      <p class="note"><b>Where they tie.</b> With a 10 KB request every proxy adds under 4 ms at the median, and tcr and CLIProxyAPI start up in about the same time. claude-swap, cux and cc-account-switcher add nothing per request because they are not in the request path; their cost comes at each switch, when the conversation's cached prefix is written again.</p>
-      <p class="note"><b>How it was measured.</b> 2026-10-20, on one 14-core Apple silicon Mac: tcr 1.2.14, teamclaude 1.1.25, CLIProxyAPI 8.0.35 (the proxy Quotio runs) and ccs 8.10.0 with its account pool, each against the same local stand-in for Anthropic's API, 2,400 streamed requests per tool and size, every response checked. The machine was busy (load average 136 to 232), so read the latency as an order rather than an exact figure; CPU agreed within 4% across two passes and memory within about 15%. CLIProxyAPI ran with API keys aimed at the stand-in, because its Claude logins cannot be pointed at another host.</p>
+      <p class="note"><b>Where they tie.</b> With a 10 KB request every proxy adds under 4 ms at the median, and tcr and CLIProxyAPI start up in about the same time. <span class="nw">claude-swap</span>, cux and <span class="nw">cc-account-switcher</span> add nothing per request because they are not in the request path; their cost comes at each switch, when the conversation's cached prefix is written again.</p>
+      <p class="note"><b>How it was measured.</b> <span class="nw">2026-10-20</span>, on one <span class="nw">14-core</span> Apple silicon Mac: tcr 1.2.14, teamclaude 1.1.25, CLIProxyAPI 8.0.35 (the proxy Quotio runs) and ccs 8.10.0 with its account pool, each against the same local <span class="nw">stand-in</span> for Anthropic's API, 2,400 streamed requests per tool and size, every response checked. The machine was busy (load average 136 to 232), so read the latency as an order rather than an exact figure; CPU agreed within 4% across two passes and memory within about 15%. CLIProxyAPI ran with API keys aimed at the <span class="nw">stand-in</span>, because its Claude logins cannot be pointed at another host.</p>
     </div>
-    <p class="fit">Another tool fits better if you need Windows (claude-swap, ccs, cux), want Gemini or other providers behind the same tool (teamclaude, ccs, Quotio), want no proxy in the request path (claude-swap, cux, cc-account-switcher), or need an open-source license for commercial use (every other row). Moving from claude-swap, Quotio, ccs or CLIProxyAPI? <code>tcr import</code> lists the logins they hold.</p>
+    <p class="fit">Another tool fits better if you need Windows (<span class="nw">claude-swap</span>, ccs, cux), want Gemini or other providers behind the same tool (teamclaude, ccs, Quotio), want no proxy in the request path (<span class="nw">claude-swap</span>, cux, <span class="nw">cc-account-switcher</span>), or need an <span class="nw">open-source</span> license for commercial use (every other row). Moving from <span class="nw">claude-swap</span>, Quotio, ccs or CLIProxyAPI? <code>tcr import</code> lists the logins they hold.</p>
   </div>
 </section>
 
@@ -861,7 +862,7 @@ tbody th,tbody td{transition:background-color .12s ease}
       <details>
         <summary>Can I use Claude Code with several Max subscriptions?</summary>
         <div class="a">
-          <p>Yes. Each subscription is one account in the pool: run <code>tcr login</code> once for each. tcr reads every account's five-hour, weekly and per-model weekly windows, and sends each request to one that has quota left.</p>
+          <p>Yes. Each subscription is one account in the pool: run <code>tcr login</code> once for each. tcr reads every account's <span class="nw">five-hour</span>, weekly and <span class="nw">per-model</span> weekly windows, and sends each request to one that has quota left.</p>
         </div>
       </details>
       <details>
@@ -880,26 +881,26 @@ tbody th,tbody td{transition:background-color .12s ease}
       <details>
         <summary>How long does the cache stay warm?</summary>
         <div class="a">
-          <p>Five minutes after its last use, unless the request asks for an hour. From 1.1.19 tcr asks for the one-hour cache on every Claude request, so a conversation you come back to within the hour resumes warm. On a subscription the hour costs the five-hour window what five minutes does (measured 2026-10-06). <code>cacheTtlRewrite</code> turns it off.</p>
+          <p>Five minutes after its last use, unless the request asks for an hour. From 1.1.19 tcr asks for the <span class="nw">one-hour</span> cache on every Claude request, so a conversation you come back to within the hour resumes warm. On a subscription the hour costs the <span class="nw">five-hour</span> window what five minutes does (measured <span class="nw">2026-10-06</span>). <code>cacheTtlRewrite</code> turns it off.</p>
         </div>
       </details>
       <details>
         <summary>What happens when an account runs out?</summary>
         <div class="a">
-          <p>New conversations skip any account that is close to a limit, on a rate-limit hold, or out of the model window a request needs, and go to the account the quota rules pick next. A conversation already on that account moves once, and pays one cache rebuild.</p>
+          <p>New conversations skip any account that is close to a limit, on a <span class="nw">rate-limit</span> hold, or out of the model window a request needs, and go to the account the quota rules pick next. A conversation already on that account moves once, and pays one cache rebuild.</p>
         </div>
       </details>
       <details>
         <summary>Does it run on Linux, and with API keys?</summary>
         <div class="a">
-          <p>The tcr CLI and terminal dashboard run on Linux as static builds for x86_64 and aarch64. TcrBar, the menu-bar app, is macOS only.</p>
+          <p>The tcr CLI and terminal dashboard run on Linux as static builds for x86_64 and aarch64. TcrBar, the <span class="nw">menu-bar</span> app, is macOS only.</p>
           <p>Accounts are Claude subscriptions logged in through the browser, or Codex accounts. tcr does not serve Anthropic API keys, and refuses a Codex login made with an API key too.</p>
         </div>
       </details>
       <details>
         <summary>Is tcr free?</summary>
         <div class="a">
-          <p>Yes, for noncommercial use. tcr is source-available under the <a href="https://github.com/dhkts1/tcr/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>, which is not an open-source license. If you need an open-source license for commercial use, the comparison above lists the tools that have one.</p>
+          <p>Yes, for noncommercial use. tcr is <span class="nw">source-available</span> under the <a href="https://github.com/dhkts1/tcr/blob/main/LICENSE">PolyForm Noncommercial License 1.0.0</a>, which is not an <span class="nw">open-source</span> license. If you need an <span class="nw">open-source</span> license for commercial use, the comparison above lists the tools that have one.</p>
         </div>
       </details>
       <details>
@@ -956,7 +957,7 @@ tbody th,tbody td{transition:background-color .12s ease}
       <a href="https://github.com/dhkts1/tcr#security">Security</a>
       <a href="https://github.com/dhkts1/tcr/blob/main/LICENSE">License</a>
     </nav>
-    <p class="legal">tcr is source-available under the PolyForm Noncommercial License 1.0.0. It is not affiliated with Anthropic or OpenAI. Claude is a trademark of Anthropic; Codex and ChatGPT are trademarks of OpenAI.</p>
+    <p class="legal">tcr is <span class="nw">source-available</span> under the PolyForm Noncommercial License 1.0.0. It is not affiliated with Anthropic or OpenAI. Claude is a trademark of Anthropic; Codex and ChatGPT are trademarks of OpenAI.</p>
   </div>
 </footer>
 
