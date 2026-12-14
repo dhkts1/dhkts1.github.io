@@ -325,6 +325,10 @@
       links.forEach(function (l) { l.classList.toggle('on', l === a); });
       if (!a) { gsap.to(pill, { autoAlpha: 0, duration: 0.25, overwrite: 'auto' }); return; }
       var place = { x: a.offsetLeft, y: a.offsetTop, width: a.offsetWidth, height: a.offsetHeight };
+      // On a narrow screen the links are a row that scrolls sideways: bring this one to the middle.
+      if (nav.scrollWidth > nav.clientWidth + 1) {
+        nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: 'smooth' });
+      }
       if (gsap.getProperty(pill, 'opacity') < 0.05) gsap.set(pill, place);
       gsap.to(pill, Object.assign({ autoAlpha: 1, duration: 0.45, ease: 'power3.out', overwrite: 'auto' }, place));
     }

@@ -78,7 +78,16 @@ section{padding-block:clamp(48px,6vw,88px)}
 .nav a{color:var(--dim);text-decoration:none;font-size:.9375rem;padding:8px 10px;border-radius:8px;transition:color .15s ease,background-color .15s ease}
 .nav a:hover{color:var(--ink);background:var(--panel)}
 .top-cta{display:flex;align-items:center;gap:8px}
-@media (max-width:820px){.nav{display:none}.top-cta{margin-left:auto}}
+/* Narrow screens keep the section links, as a row that scrolls sideways inside the bar; the bar
+   keeps its height, and GitHub shrinks to its mark. The edges fade where links run on. */
+@media (max-width:820px){
+  .top .wrap{gap:10px}
+  .nav{flex:1;min-width:0;margin-left:4px;gap:0;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 28px),transparent)}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{flex:none;white-space:nowrap;padding:11px 9px;font-size:.9375rem}
+  .top-cta .btn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .top-cta .btn{width:40px;min-height:40px;padding:0}
+}
 
 /* Buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:600;font-size:.9688rem;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,box-shadow .15s ease,scale .1s ease-out;-webkit-tap-highlight-color:transparent}
