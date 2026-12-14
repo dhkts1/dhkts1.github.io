@@ -496,12 +496,11 @@
     reveal($$('.faq details'), 12);
     reveal($$('.end .wrap > *'), 18);
 
-    /* --- Steps: the badge lands, then the commands type themselves --------------------------- */
+    /* --- Steps: the commands type themselves ------------------------------------------------- */
     $$('.step').forEach(function (step) {
       var lines = $$('.code .ln', step);
       whenSeen(step, function () {
         var tl = gsap.timeline({ delay: 0.15 });
-        tl.from($('.num', step), { scale: 0.5, opacity: 0, duration: 0.5, ease: 'back.out(2.2)' });
         lines.forEach(function (ln) {
           var n = Math.max(4, ln.textContent.length);
           tl.to(ln, { clipPath: 'inset(0 0% 0 0)', duration: n * 0.026, ease: 'steps(' + n + ')', clearProps: 'clipPath' }, '>-0.05');
@@ -872,6 +871,8 @@
 
       // Fewer ticks on a narrow track, so the labels never touch.
       var ticks = x.ticks(x1 - x0 < 240 ? 2 : 4);
+      // A phone-width track has room for two labels only: the start and the last tick.
+      if (x1 - x0 < 170 && ticks.length > 2) ticks = [ticks[0], ticks[ticks.length - 1]];
       svg.append('g').selectAll('line').data(ticks).join('line')
         .attr('class', 'grid').attr('x1', x).attr('x2', x).attr('y1', TOP).attr('y2', TOP + data.length * ROW);
       svg.append('g').selectAll('text').data(ticks).join('text')

@@ -26,3 +26,7 @@ TcrBar's colour tokens (`apps/macos/Sources/TcrBar/Tokens.swift` in tcr).
 
 The performance figures were measured on 2026-10-20 against a local stand-in for Anthropic's API;
 the page says how, and where the tools tie.
+
+Before a push, `.githooks/pre-push` runs gitleaks (`.gitleaks.toml`, the default rules) over the
+commits not yet on `origin/main` and refuses the push on any finding. Turn it on once per clone with
+`git config core.hooksPath .githooks`; it needs `gitleaks` on `PATH` (`brew install gitleaks`).
