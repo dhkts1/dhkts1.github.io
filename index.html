@@ -218,6 +218,8 @@ html.motion .hero::before{display:none}
 .code .c{color:var(--faint)}
 .code .p{color:var(--faint);user-select:none;-webkit-user-select:none}
 p code,li code,td code,summary code{font-size:max(.875em,.8125rem);background:var(--panel);box-shadow:0 0 0 1px var(--hair) inset;padding:.08em .38em;border-radius:5px;white-space:nowrap}
+/* The table's one long code word may break only in the phone cards, where its cell is narrow */
+td code wbr{display:none}
 
 /* Terminal dashboard frame: stays dark in both colour schemes, like a terminal */
 .term{margin:28px 0 0;width:100%;border-radius:14px;background:#0d1014;box-shadow:0 0 0 1px rgb(255 255 255 / .09) inset,0 30px 60px -30px rgb(0 0 0 / .55);overflow:hidden}
@@ -347,6 +349,7 @@ tr.us td.cost b{color:var(--ok)}
   .tablewrap tr:not(.us) td:nth-of-type(even){border-left:1px solid var(--hair)}
   .tablewrap tr:not(.us) td::before{font-size:.8125rem}
   .tablewrap td code{white-space:normal}
+  .tablewrap td code wbr{display:inline}
 }
 .perf{margin-top:clamp(40px,6vw,64px);scroll-margin-top:80px}
 .perf h3{font-size:clamp(1.25rem,1.1rem + .6vw,1.5rem);letter-spacing:-.02em}
