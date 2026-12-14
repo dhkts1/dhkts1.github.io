@@ -1,0 +1,3 @@
+# gitleaks config for this public site: the default rule set, nothing added or allowed.
+[extend]
+useDefault = true
